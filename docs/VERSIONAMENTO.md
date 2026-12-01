@@ -69,7 +69,7 @@ Para testar algo antes de publicar, use sufixo de pré-lançamento: `1.1.0-beta.
 - [ ] Estrutura do conteúdo validada (mesmos capítulos, perguntas e respostas nos três idiomas)
 - [ ] Navegação testada no computador e no celular, tema claro e escuro
 - [ ] Progresso salvo continua funcionando (ou migração testada, se MAJOR)
-- [ ] Depois do push, app instalado atualizado: abrir uma vez com internet e conferir o número no rodapé
+- [ ] Depois do push, app instalado atualizado: abrir com internet, fechar e abrir de novo (a primeira abertura só baixa a versão nova) e conferir o número no rodapé
 
 ---
 
