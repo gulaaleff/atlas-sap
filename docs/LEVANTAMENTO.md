@@ -45,9 +45,17 @@ Baseado nas técnicas de maior evidência na pesquisa em aprendizagem ([Dunlosky
 | 2026-10-21 | Toda melhoria entra na página Novidades e no CHANGELOG |
 | 2026-10-21 | Site começa na versão 1.0.1, com SD, MM, FI e CO; demais módulos bloqueados |
 | 2026-10-21 | Versionamento segue SemVer 2.0.0 e Keep a Changelog 1.1.0 |
+| 2026-10-22 | Backlog em repositório separado e privado (atlas-sap-backlog), classificado pelo versionamento |
+| 2026-11-03 | Catálogo "Em breve" ampliado com módulos e soluções comuns; ícone separado para licença adicional ou a confirmar |
+| 2026-11-03 | Pasta Insumos para material compartilhado ou solicitado; vira issue com `origem: insumo` e não substitui fonte oficial |
+| 2026-11-11 | Seção Best Practices por scope item, liberada em ondas (uma MINOR por onda); onda 1 de Vendas junto com a Trilha 1 na v1.2.0 (#51) |
+| 2026-11-26 | Atlas publicado também como artefato do Claude, para instalar como app no computador pelo Claude Desktop |
+| 2026-11-30 | Site instalável como app (PWA) no Android e no computador, com abertura offline (#52) |
+| 2026-12-01 | PWA renumerado de 1.0.2 para 1.1.0 (funcionalidade nova = MINOR). Marcos seguintes sobem um nível: correções #1 a #4 na v1.1.1, PP na v1.2.0, Trilha 1 e Best Practices onda 1 na v1.3.0 |
 
 ## Próximos passos sugeridos
 
 - PP, QM, PM e PS no mesmo molde (versões MINOR).
 - Trilha 1, processos end-to-end, ligando os módulos já abertos.
+- Best Practices em ondas, começando por Vendas (BD9, BDG, 1IQ, 1EZ, 1F1, BDD).
 - Validação dos termos em espanhol e inglês pela transação SAPTERM.

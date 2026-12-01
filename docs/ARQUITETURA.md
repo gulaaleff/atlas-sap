@@ -1,6 +1,6 @@
 # Arquitetura do Atlas SAP
 
-Site estático, sem build e sem dependências. Roda direto no GitHub Pages.
+Site estático, sem build e sem dependências. Roda direto no GitHub Pages e pode ser instalado como app (PWA).
 
 ## Estrutura de pastas
 
@@ -8,7 +8,10 @@ Site estático, sem build e sem dependências. Roda direto no GitHub Pages.
 atlas-sap/
 ├── index.html              página única; carrega os scripts na ordem abaixo
 ├── atlas-sap-logo.svg      logo (também usado como ícone da aba)
+├── manifest.webmanifest    nome, cores e ícones do app instalado
+├── sw.js                   service worker: cache dos arquivos para abrir offline
 ├── .nojekyll               evita processamento do GitHub Pages
+├── icons/                  ícones do app (192 e 512 px, comuns e maskable, apple-touch-icon)
 ├── assets/
 │   ├── style.css           tema claro e escuro, layout
 │   ├── i18n.js             textos de interface (PT, EN, ES), novidades (CHANGES) e logo
@@ -49,8 +52,19 @@ Os três idiomas precisam ter a mesma estrutura: mesmos `id`, mesma quantidade d
 2. Incluir os três arquivos no `index.html`, antes de `assets/i18n.js`.
 3. Em `content/catalog.js`, mudar o PP para `open:true` e incluir `'pp'` em `OPEN_MODS`.
 4. Incluir as fontes em `content/sources.js` e os termos novos em `content/glossary.js`.
-5. Registrar a versão MINOR conforme `docs/VERSIONAMENTO.md`.
+5. Incluir os três arquivos novos na lista `CORE` de `sw.js`, para o módulo abrir offline.
+6. Registrar a versão MINOR conforme `docs/VERSIONAMENTO.md`, trocando também a `VERSION` de `sw.js`.
 
 ## Progresso
 
-Fica no `localStorage` do navegador, chave `atlas-sap-v1`. Chaves de capítulo e quiz levam o prefixo do módulo (`mm:anatomia`). Não há servidor nem login.
+Fica no `localStorage` do navegador, chave `atlas-sap-v1`. O app instalado pelo navegador usa o mesmo armazenamento do site naquele navegador. Chaves de capítulo e quiz levam o prefixo do módulo (`mm:anatomia`). Não há servidor nem login.
+
+## App instalável (PWA)
+
+| Peça | Função |
+| --- | --- |
+| `manifest.webmanifest` | Nome, ícones, cor do tema e abertura em janela própria (`display: standalone`), começando em `#painel` |
+| `sw.js` | Na instalação, guarda em cache os arquivos da lista `CORE`. A página sempre tenta a rede primeiro e usa o cache só sem internet; os demais arquivos e as fontes saem do cache e são atualizados em segundo plano |
+| `index.html` | Liga o manifesto e registra o `sw.js` só em contexto seguro (HTTPS ou localhost). Onde service worker não é permitido, como no artefato do Claude, o site funciona como página comum |
+
+Cada versão gera um cache com nome próprio (`atlas-sap-<VERSION>`), e o cache da versão anterior é apagado na ativação. Arquivo novo que não entrar em `CORE` ainda funciona online, mas não abre offline até ser acessado uma vez.

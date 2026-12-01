@@ -20,7 +20,7 @@ Regra geral: quando um número sobe, os números à direita voltam a zero (1.2.3
 | Muda | Quando | Exemplos no Atlas SAP |
 | --- | --- | --- |
 | **MAJOR** (2.0.0) | Mudança incompatível com a API pública | Novo formato de progresso que exige zerar o salvo; remoção de um módulo, página ou idioma; troca dos endereços das páginas |
-| **MINOR** (1.1.0) | Funcionalidade nova, compatível | Novo módulo aberto (PP, QM...); nova trilha ou seção; novo tipo de atividade; novo idioma; recurso marcado como obsoleto |
+| **MINOR** (1.1.0) | Funcionalidade nova, compatível | Novo módulo aberto (PP, QM...); nova trilha ou seção; novo tipo de atividade; novo idioma; novo jeito de usar o site (ex.: app instalável na 1.1.0); recurso marcado como obsoleto |
 | **PATCH** (1.0.2) | Correção compatível | Erro de conteúdo, termo ou tradução; texto melhorado; bug visual ou de navegação; ajuste de cor, espaçamento ou acessibilidade |
 
 ## 3. Quantidade de ajustes por versão
@@ -57,16 +57,19 @@ Para testar algo antes de publicar, use sufixo de pré-lançamento: `1.1.0-beta.
 2. Agrupe por tipo: **Adicionado**, **Alterado**, **Obsoleto**, **Removido**, **Corrigido**, **Segurança**.
 3. Ao publicar, troque "Não publicado" pelo número e pela data no formato AAAA-MM-DD.
 4. Copie os itens para o topo de `CHANGES` em `assets/i18n.js`, nos três idiomas. É isso que gera o aviso de novidade no site.
-5. Escreva para quem estuda: o que mudou para você, não o que mudou no código.
+5. Troque a constante `VERSION` em `sw.js` pelo número novo. Sem isso, o app instalado continua servindo os arquivos antigos do cache.
+6. Escreva para quem estuda: o que mudou para você, não o que mudou no código.
 
 ## 7. Checklist de publicação
 
 - [ ] Número da versão decidido pela tabela da seção 2
 - [ ] `CHANGELOG.md` atualizado
 - [ ] `CHANGES` atualizado nos três idiomas
+- [ ] `VERSION` de `sw.js` trocada; arquivo novo incluído na lista `CORE`
 - [ ] Estrutura do conteúdo validada (mesmos capítulos, perguntas e respostas nos três idiomas)
 - [ ] Navegação testada no computador e no celular, tema claro e escuro
 - [ ] Progresso salvo continua funcionando (ou migração testada, se MAJOR)
+- [ ] Depois do push, app instalado atualizado: abrir uma vez com internet e conferir o número no rodapé
 
 ---
 
