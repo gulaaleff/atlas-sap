@@ -6,15 +6,16 @@ O formato segue o [Keep a Changelog 1.1.0](https://keepachangelog.com/pt-BR/1.1.
 
 ## [Não publicado]
 
-## [1.0.2] - 2026-11-30
+## [1.1.0] - 2026-11-30
 
 ### Adicionado
 - Instalação como aplicativo (PWA): `manifest.webmanifest`, ícones em `icons/` (192 e 512 px, comuns e maskable, mais apple-touch-icon) e cor do tema na barra do sistema. No Chrome do Android ou do computador: menu ⋮ > **Instalar app**.
 - Service worker (`sw.js`) com cache dos arquivos do site: depois do primeiro acesso, o Atlas abre sem internet.
-- Entrada da versão 1.0.2 na página Novidades, em PT, EN e ES.
+- Entrada da versão na página Novidades, em PT, EN e ES.
 
-### Observação
-- A cada nova versão, atualizar a constante `VERSION` em `sw.js` para renovar o cache nos aparelhos.
+### Alterado
+- Versão publicada primeiro como 1.0.2 e renumerada para 1.1.0 em 2026-12-01: app instalável é funcionalidade nova (MINOR), conforme `docs/VERSIONAMENTO.md`. As correções previstas para a 1.0.2 passam para a 1.1.1.
+- `docs/VERSIONAMENTO.md` e `docs/ARQUITETURA.md` incluem o cuidado com o cache do app (constante `VERSION` em `sw.js`).
 
 ## [1.0.1] - 2026-10-21
 
@@ -46,5 +47,5 @@ Primeira versão publicada do site.
 - **0.1** (2026-10-21): primeiro protótipo com painel, trilhas, mapa, módulo SD, cartões e desafio.
 
 [Não publicado]: https://github.com/
-[1.0.2]: https://github.com/
+[1.1.0]: https://github.com/
 [1.0.1]: https://github.com/

@@ -1,5 +1,5 @@
 /* Atlas SAP · service worker. Troque VERSION a cada release para renovar o cache. */
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const CACHE = 'atlas-sap-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest', './atlas-sap-logo.svg',

@@ -2,7 +2,7 @@
 
 Trilha pessoal de estudo do ERP SAP com visão de arquiteto: como cada módulo funciona, que documentos e controles usa, onde integra com os outros e onde o padrão tem limites. Conteúdo em português, inglês e espanhol, baseado em fontes oficiais da SAP.
 
-**Versão atual:** 1.0.1 · [Changelog](CHANGELOG.md) · [Regras de versionamento](docs/VERSIONAMENTO.md) · [Arquitetura](docs/ARQUITETURA.md)
+**Versão atual:** 1.1.0 · [Changelog](CHANGELOG.md) · [Regras de versionamento](docs/VERSIONAMENTO.md) · [Arquitetura](docs/ARQUITETURA.md)
 
 **Site:** https://gulaaleff.github.io/atlas-sap/
 
@@ -23,9 +23,19 @@ Trilha pessoal de estudo do ERP SAP com visão de arquiteto: como cada módulo f
 
 O progresso fica salvo no navegador. Em outro dispositivo, começa do zero.
 
+## Instalar como app
+
+O site é um PWA desde a 1.1.0: pode ser instalado e abre sem internet depois do primeiro acesso.
+
+- **Android:** abra o site no Chrome e toque em ⋮ > **Instalar app**.
+- **Computador:** no Chrome ou no Edge, use o ícone de instalar na barra de endereço ou o menu > **Instalar Atlas SAP**.
+- **Claude Desktop:** o Atlas também está publicado como artefato do Claude, que pode ser instalado como app no Windows ou no Mac. Ali o modo offline não funciona, e o progresso é separado do site.
+
+O app instalado usa o mesmo progresso do navegador em que foi instalado. Entre aparelhos, o progresso continua separado.
+
 ## Publicação
 
-O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Não há build: qualquer mudança enviada para `main` vai ao ar em alguns minutos.
+O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Não há build: qualquer mudança enviada para `main` vai ao ar em alguns minutos. Como o app guarda os arquivos em cache, toda versão nova precisa trocar a constante `VERSION` em `sw.js`; sem isso, quem já instalou continua vendo a versão antiga.
 
 Repositório público (GitHub Free): o código fica visível, e o `index.html` tem `noindex` para buscadores não listarem o site.
 
