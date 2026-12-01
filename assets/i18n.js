@@ -123,7 +123,7 @@ es:{nav_painel:'Panel',nav_trilhas:'Rutas',nav_mapa:'Mapa de integración',nav_s
 
 /* ===== NOVIDADES (toda melhoria entra aqui; regras em docs/VERSIONAMENTO.md) ===== */
 const CHANGES = [
- {v:'1.0.2', date:'2026-11-30', items:{
+ {v:'1.1.0', date:'2026-11-30', items:{
   pt:['O Atlas agora pode ser instalado como aplicativo no celular Android e no computador: no Chrome, use o menu ⋮ e "Instalar app".','Depois do primeiro acesso, o site abre mesmo sem internet.','Ícone próprio do Atlas na tela inicial e cor da barra do sistema ajustada ao tema.','Seu progresso continua salvo em cada aparelho separadamente.'],
   en:['Atlas can now be installed as an app on Android phones and on desktop: in Chrome, open the ⋮ menu and choose "Install app".','After the first visit, the site opens even without internet.','Atlas icon on the home screen and system bar color matched to the theme.','Your progress is still saved separately on each device.'],
   es:['Atlas ahora puede instalarse como aplicación en el móvil Android y en el ordenador: en Chrome, use el menú ⋮ e "Instalar aplicación".','Tras el primer acceso, el sitio abre incluso sin internet.','Icono propio de Atlas en la pantalla de inicio y color de la barra del sistema según el tema.','Su progreso sigue guardándose por separado en cada dispositivo.']}},
