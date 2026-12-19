@@ -1,9 +1,9 @@
 /* Atlas SAP · service worker. Troque VERSION a cada release para renovar o cache. */
-const VERSION = '1.1.1';
+const VERSION = '1.2.0';
 const CACHE = 'atlas-sap-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest', './atlas-sap-logo.svg',
-  './assets/style.css', './assets/i18n.js', './assets/app.js',
+  './assets/style.css', './assets/i18n.js', './assets/sync.js', './assets/app.js',
   './content/_init.js', './content/catalog.js', './content/glossary.js', './content/sources.js',
   './content/core.pt.js', './content/core.en.js', './content/core.es.js',
   './content/sd.pt.js', './content/sd.en.js', './content/sd.es.js',
@@ -33,6 +33,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
   if (!same && !FONT_HOSTS.includes(url.hostname)) return;
+  /* Nunca cachear chamadas da API de sincronização (mesmo se hospedada na mesma origem). */
+  if (same && (url.pathname.startsWith('/auth/') || url.pathname === '/progress' || url.pathname === '/health')) return;
 
   /* Página: rede primeiro, para a versão nova aparecer logo; cache se estiver offline. */
   if (req.mode === 'navigate') {

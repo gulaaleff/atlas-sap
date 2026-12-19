@@ -6,6 +6,13 @@ O formato segue o [Keep a Changelog 1.1.0](https://keepachangelog.com/pt-BR/1.1.
 
 ## [Não publicado]
 
+## [1.2.0] - 2026-12-19
+
+### Adicionado
+- Sincronização opcional de progresso entre dispositivos via e-mail (código de 6 dígitos), usando Cloudflare Workers + D1 (`api/`).
+- Seção de conta e status de sincronização na página **Como usar** (entrar, sincronizar agora, status online/offline/conflito resolvido e sair), mantendo o uso 100% offline-first sem exigir conta.
+- Mesclagem determinística automática no primeiro login e em conflitos de revisão (`409`), preservando XP máximo, dias, capítulos, notas, quizzes, desafios e cartões mais avançados.
+
 ## [1.1.1] - 2026-12-18
 
 ### Adicionado
