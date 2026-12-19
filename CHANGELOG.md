@@ -6,6 +6,16 @@ O formato segue o [Keep a Changelog 1.1.0](https://keepachangelog.com/pt-BR/1.1.
 
 ## [Não publicado]
 
+## [1.1.1] - 2026-12-18
+
+### Adicionado
+- Validação automática (`scripts/validate.js` e workflow `.github/workflows/validate.yml`) que confere paridade PT/EN/ES, IDs únicos de cartões, referências do glossário, sincronia de versão e lista `CORE` do `sw.js`.
+
+### Corrigido
+- Data do dia (`today()`) passa a usar o horário local do dispositivo em vez de UTC, evitando registrar estudo após as 21h (UTC-3) no dia seguinte.
+- No Desafio de arquiteto, as opções agora aparecem em ordem embaralhada fixa e o XP é concedido apenas na primeira resposta de cada módulo (refazer não gera XP repetido). Progresso antigo é preservado automaticamente.
+- Removidas chaves duplicadas e sobras do protótipo em `assets/i18n.js` (PT, EN e ES).
+
 ## [1.1.0] - 2026-11-30
 
 ### Adicionado

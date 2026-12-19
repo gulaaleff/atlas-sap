@@ -2,7 +2,7 @@
 
 Trilha pessoal de estudo do ERP SAP com visão de arquiteto: como cada módulo funciona, que documentos e controles usa, onde integra com os outros e onde o padrão tem limites. Conteúdo em português, inglês e espanhol, baseado em fontes oficiais da SAP.
 
-**Versão atual:** 1.1.0 · [Changelog](CHANGELOG.md) · [Regras de versionamento](docs/VERSIONAMENTO.md) · [Arquitetura](docs/ARQUITETURA.md)
+**Versão atual:** 1.1.1 · [Changelog](CHANGELOG.md) · [Regras de versionamento](docs/VERSIONAMENTO.md) · [Arquitetura](docs/ARQUITETURA.md)
 
 **Site:** https://gulaaleff.github.io/atlas-sap/
 

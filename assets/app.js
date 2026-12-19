@@ -2,7 +2,7 @@
 
 /* ===== ESTADO (salvo só neste navegador) ===== */
 const KEY='atlas-sap-v1';
-const blank=()=>({v:2,xp:0,days:[],ch:{},tq:{},tqSeen:{},cards:{},chal:{},order:{},theme:'system',lang:'pt',seenVer:null,curMod:'sd'});
+const blank=()=>({v:2,xp:0,days:[],ch:{},tq:{},tqSeen:{},cards:{},chal:{},chalSeen:{},order:{},theme:'system',lang:'pt',seenVer:null,curMod:'sd'});
 let S=blank();
 try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(blank(),JSON.parse(raw));}catch(e){}
 /* migração do protótipo (progresso só de SD, sem prefixo de módulo) */
@@ -13,6 +13,9 @@ if(S.v!==2){
   if(S.order===true) S.order={sd:true}; else if(typeof S.order!=='object') S.order={};
   S.chal=S.chal||{}; S.curMod=S.curMod||'sd'; S.v=2;
 }
+/* compatibilidade: desafios já respondidos antes da v1.1.1 não dão XP de novo ao refazer */
+S.chalSeen=S.chalSeen||{};
+for(const k in S.chal){if(S.chal[k]!==undefined) S.chalSeen[k]=true;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 /* ===== IDIOMA ===== */
@@ -24,7 +27,7 @@ const TR=()=>TRAILS[S.lang]||TRAILS.pt;
 function applyLang(){ if(!UI[S.lang]) S.lang='pt'; document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[S.lang]; }
 
 /* ===== UTILITÁRIOS ===== */
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);};
 function touch(){const d=today(); if(!S.days.includes(d)) S.days.push(d);}
 function gain(n,msg){S.xp+=n; touch(); save(); renderRail(); toast(`+${n} XP · ${t(msg)}`);}
@@ -267,15 +270,15 @@ V.revisao=()=>{
 
 /* ----- Desafio ----- */
 V.desafio=()=>{
-  const m=S.curMod, CH=D(m).CHALLENGE, ch=S.chal[m], best=Math.max(...CH.o.map(o=>o.s));
+  const m=S.curMod, CH=D(m).CHALLENGE, ch=S.chal[m], best=Math.max(...CH.o.map(o=>o.s)), ord=shuffled(CH.o,hsh(m+':'+CH.title));
   M().innerHTML=`<div class="view">${banner()}<div class="head"><span class="eyebrow">${t('d_eyebrow')}</span><h1>${CH.title}</h1></div>
   <div class="row"><span class="eyebrow">${t('d_pick')}</span><div class="scen">${OPEN_MODS.map(k=>`<button type="button" data-dm="${k}" aria-pressed="${k===m}">${CATALOG.core.find(c=>c.k===k).code}${S.chal[k]!==undefined?' ✓':''}</button>`).join('')}</div></div>
   <div class="panel"><p>${CH.ctx}</p><h3>${CH.q}</h3>
-  <div class="opts">${CH.o.map((o,i)=>`<button type="button" class="opt ${ch!==undefined?(o.s===best?'right':(i===ch?'wrong':'')):''}" data-chl="${i}" ${ch!==undefined?'disabled':''}>${o.t}</button>`).join('')}</div></div>
-  ${ch!==undefined?`<div class="panel"><h3>${t('d_how')}</h3>${CH.o.map(o=>`<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="chip ${o.s===best?'good':''}" style="min-width:64px;justify-content:center">${'●'.repeat(o.s)}${'○'.repeat(3-o.s)}</span><p style="min-width:0"><b>${esc(o.t)}</b> ${o.w}</p></div>`).join('')}
+  <div class="opts">${ord.map(i=>{const o=CH.o[i];return `<button type="button" class="opt ${ch!==undefined?(o.s===best?'right':(i===ch?'wrong':'')):''}" data-chl="${i}" ${ch!==undefined?'disabled':''}>${o.t}</button>`;}).join('')}</div></div>
+  ${ch!==undefined?`<div class="panel"><h3>${t('d_how')}</h3>${ord.map(i=>{const o=CH.o[i];return `<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="chip ${o.s===best?'good':''}" style="min-width:64px;justify-content:center">${'●'.repeat(o.s)}${'○'.repeat(3-o.s)}</span><p style="min-width:0"><b>${esc(o.t)}</b> ${o.w}</p></div>`;}).join('')}
   <div class="callout arch">${t('d_pattern')}</div><div><button class="btn ghost" type="button" id="chReset">${t('d_again')}</button></div></div>`:''}</div>`;
   document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{S.curMod=b.dataset.dm; save(); render(false);});
-  document.querySelectorAll('[data-chl]').forEach(b=>b.onclick=()=>{const i=+b.dataset.chl, first=S.chal[m]===undefined; S.chal[m]=i; save(); if(first) gain(CH.o[i].s===best?30:10,'t_ch_ans'); render(false);});
+  document.querySelectorAll('[data-chl]').forEach(b=>b.onclick=()=>{const i=+b.dataset.chl, first=!S.chalSeen[m]; S.chal[m]=i; S.chalSeen[m]=true; save(); if(first) gain(CH.o[i].s===best?30:10,'t_ch_ans'); else touch(); render(false);});
   const r=document.getElementById('chReset'); if(r) r.onclick=()=>{delete S.chal[m]; save(); render(false);};
 };
 
