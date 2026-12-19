@@ -16,7 +16,7 @@ if(S.v!==2){
 /* compatibilidade: desafios já respondidos antes da v1.1.1 não dão XP de novo ao refazer */
 S.chalSeen=S.chalSeen||{};
 for(const k in S.chal){if(S.chal[k]!==undefined) S.chalSeen[k]=true;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(isPref){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} if(window.AtlasSync) AtlasSync.onSave(isPref);}
 
 /* ===== IDIOMA ===== */
 const t=(k,v)=>{let s=(UI[S.lang]&&UI[S.lang][k]!==undefined)?UI[S.lang][k]:UI.pt[k]; if(s===undefined) return k; if(v&&typeof s==='string') for(const x in v) s=s.split('{'+x+'}').join(v[x]); return s;};
@@ -65,10 +65,11 @@ function renderRail(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
   document.getElementById('creditsLbl').textContent=t('credits');
   document.getElementById('verLbl').textContent=t('version')+' '+CURRENT_VER;
+  if(window.AtlasSync) AtlasSync.updateRail();
 }
 function markNav(){let v=curView(); if(OPEN_MODS.includes(v)) v='modulos'; document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));}
-document.getElementById('themeBtn').onclick=()=>{S.theme={system:'light',light:'dark',dark:'system'}[S.theme]; save(); renderRail();};
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang; save(); applyLang(); renderRail(); render(false);});
+document.getElementById('themeBtn').onclick=()=>{S.theme={system:'light',light:'dark',dark:'system'}[S.theme]; save(true); renderRail();};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang; save(true); applyLang(); renderRail(); render(false);});
 
 /* ===== VIEWS ===== */
 const M=()=>document.getElementById('main');
@@ -76,7 +77,7 @@ const V={};
 function banner(){ if(S.seenVer===CURRENT_VER) return ''; const c=CHANGES[0];
   return `<div class="banner" role="status"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div style="min-width:0"><span class="chip on">${t('n_new')} · v${c.v}</span><h3 style="margin-top:6px">${t('n_banner',{v:c.v})}</h3><ul>${c.items[S.lang].map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="row"><a class="btn ghost" href="#novidades">${t('n_see')}</a><button class="btn" type="button" id="bnOk">${t('n_ok')}</button></div></div></div>`;}
-function wireBanner(){const b=document.getElementById('bnOk'); if(b) b.onclick=()=>{S.seenVer=CURRENT_VER; save(); renderRail(); render(false);};}
+function wireBanner(){const b=document.getElementById('bnOk'); if(b) b.onclick=()=>{S.seenVer=CURRENT_VER; save(true); renderRail(); render(false);};}
 
 V.painel=()=>{
   const L2=level(), due=dueCards().length, m=S.curMod, md=D(m), nextI=md.CHAPTERS.findIndex(c=>!chDone(m,c.id)), next=nextI>=0?md.CHAPTERS[nextI]:null;
@@ -211,7 +212,7 @@ integ:m=>{
 
 function modView(m){
  if(lastMod!==m){chIdx=null; themeSel=null; integSel=null; orderPicked=[]; flowStep=0; lastMod=m;}
- if(S.curMod!==m){S.curMod=m; save();}
+ if(S.curMod!==m){S.curMod=m; save(true);}
  const md=D(m), tot=md.THEMES.reduce((a,x)=>a+x.qs.length,0), right=md.THEMES.reduce((a,x)=>a+tqScore(m,x),0);
  M().innerHTML=`<div class="view">${banner()}
  <div class="modswitch" role="tablist">${CATALOG.core.map(c=>c.open?`<a role="tab" href="#${c.k}" aria-selected="${c.k===m}">${c.code}</a>`:`<span class="lockd" title="${t('soon')}">${LOCK}${c.code}</span>`).join('')}<a class="more" href="#modulos">${t('see_all')} →</a></div>
@@ -277,7 +278,7 @@ V.desafio=()=>{
   <div class="opts">${ord.map(i=>{const o=CH.o[i];return `<button type="button" class="opt ${ch!==undefined?(o.s===best?'right':(i===ch?'wrong':'')):''}" data-chl="${i}" ${ch!==undefined?'disabled':''}>${o.t}</button>`;}).join('')}</div></div>
   ${ch!==undefined?`<div class="panel"><h3>${t('d_how')}</h3>${ord.map(i=>{const o=CH.o[i];return `<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="chip ${o.s===best?'good':''}" style="min-width:64px;justify-content:center">${'●'.repeat(o.s)}${'○'.repeat(3-o.s)}</span><p style="min-width:0"><b>${esc(o.t)}</b> ${o.w}</p></div>`;}).join('')}
   <div class="callout arch">${t('d_pattern')}</div><div><button class="btn ghost" type="button" id="chReset">${t('d_again')}</button></div></div>`:''}</div>`;
-  document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{S.curMod=b.dataset.dm; save(); render(false);});
+  document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{S.curMod=b.dataset.dm; save(true); render(false);});
   document.querySelectorAll('[data-chl]').forEach(b=>b.onclick=()=>{const i=+b.dataset.chl, first=!S.chalSeen[m]; S.chal[m]=i; S.chalSeen[m]=true; save(); if(first) gain(CH.o[i].s===best?30:10,'t_ch_ans'); else touch(); render(false);});
   const r=document.getElementById('chReset'); if(r) r.onclick=()=>{delete S.chal[m]; save(); render(false);};
 };
@@ -303,7 +304,7 @@ V.novidades=()=>{
   const fmt=d=>new Date(d+'T12:00:00Z').toLocaleDateString(LOCALE(),{day:'numeric',month:'long',year:'numeric'});
   M().innerHTML=`<div class="view"><div class="head"><span class="eyebrow">${t('n_eyebrow')}</span><h1>${t('n_title')}</h1><p>${t('n_lead')}</p></div>
   <ol class="changes">${CHANGES.map((c,i)=>`<li class="${i===0&&S.seenVer!==CURRENT_VER?'fresh':''}"><div class="ver"><b>v${c.v}</b><span class="muted">${fmt(c.date)}</span>${i===0&&S.seenVer!==CURRENT_VER?`<span class="chip on">${t('n_new')}</span>`:''}</div><ul>${c.items[S.lang].map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('')}</ol></div>`;
-  if(S.seenVer!==CURRENT_VER){S.seenVer=CURRENT_VER; save(); renderRail();}
+  if(S.seenVer!==CURRENT_VER){S.seenVer=CURRENT_VER; save(true); renderRail();}
 };
 
 /* ----- Como usar ----- */
@@ -315,8 +316,9 @@ V.guia=()=>{
   <div class="grid g2"><div class="panel"><h3>${t('u_lang')}</h3><p class="muted">${t('u_lang_t')}</p></div><div class="panel"><h3>${t('u_rel')}</h3><p class="muted">${t('u_rel_t')}</p></div></div>
   <div class="tbl"><table><thead><tr>${th.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <p class="muted">${t('sources')}: <a href="https://journals.sagepub.com/doi/10.1177/1529100612453266" target="_blank" rel="noopener">Dunlosky et al., Psychological Science in the Public Interest, 2013</a> · <a href="https://www.learningscientists.org/downloadable-materials" target="_blank" rel="noopener">The Learning Scientists</a>. ${t('u_src')}</p>
-  <div class="panel"><h3>${t('u_local')}</h3><p class="muted">${t('u_local_t')}</p><div><button class="btn ghost" type="button" id="wipe">${t('u_wipe')}</button> <span id="wipeAsk"></span></div></div></div>`;
+  <div class="panel"><h3>${t('u_local')}</h3><p class="muted">${t('u_local_t')}</p><div><button class="btn ghost" type="button" id="wipe">${t('u_wipe')}</button> <span id="wipeAsk"></span></div></div>${window.AtlasSync?AtlasSync.renderSlot():''}</div>`;
   document.getElementById('wipe').onclick=()=>{document.getElementById('wipeAsk').innerHTML=`${t('u_sure')} <button class="btn" type="button" id="wipeYes">${t('u_wipe_yes')}</button>`; document.getElementById('wipeYes').onclick=()=>{const keep={theme:S.theme,lang:S.lang,seenVer:S.seenVer}; S=Object.assign(blank(),keep); save(); renderRail(); toast(t('u_wiped')); render(false);};};
+  if(window.AtlasSync) AtlasSync.wireSlot();
 };
 
 /* ===== ROTEAMENTO ===== */
@@ -324,3 +326,13 @@ const curView=()=>{const k=(location.hash||'#painel').slice(1); return V[k]?k:'p
 function render(top=true){ const v=curView(); markNav(); V[v](); wireBanner(); if(top) window.scrollTo(0,0); }
 addEventListener('hashchange',()=>render(true));
 applyLang(); renderRail(); render(true);
+if(window.AtlasSync) AtlasSync.init({
+  getState:()=>S,
+  applyState:next=>{
+    const clean=Object.assign(blank(),next); delete clean.prefUpdatedAt;
+    S=clean; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+    applyLang(); renderRail(); render(false);
+  },
+  t,
+  locale:LOCALE
+});

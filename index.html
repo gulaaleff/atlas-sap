@@ -26,6 +26,7 @@
       <div class="lvl"><span id="lvlName"></span> · <span id="xpTxt" class="mono"></span></div>
       <div class="bar xp"><i id="xpBar" style="width:0%"></i></div>
       <div class="langs" role="group" aria-labelledby="langLbl"><span id="langLbl" class="eyebrow"></span><div class="seg"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div>
+      <a class="sync-pill" id="syncRailStatus" href="#guia" hidden></a>
       <button class="theme-btn" id="themeBtn" type="button"></button>
     </div>
   </aside>
@@ -55,6 +56,8 @@
 <script src="content/co.en.js"></script>
 <script src="content/co.es.js"></script>
 <script src="assets/i18n.js"></script>
+<script>window.ATLAS_SYNC_API = 'https://atlas-sap-sync-api.aleffgh.workers.dev';</script>
+<script src="assets/sync.js"></script>
 <script src="assets/app.js"></script>
 <script>
 /* PWA: permite instalar no celular e abrir offline. Onde service worker não é permitido (ex.: artefato do Claude), segue como site comum. */

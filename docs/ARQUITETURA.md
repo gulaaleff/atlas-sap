@@ -15,7 +15,12 @@ atlas-sap/
 ├── assets/
 │   ├── style.css           tema claro e escuro, layout
 │   ├── i18n.js             textos de interface (PT, EN, ES), novidades (CHANGES) e logo
+│   ├── sync.js             sincronização opcional por e-mail (Cloudflare Workers + D1)
 │   └── app.js              estado, navegação e telas
+├── api/                    backend opcional de sincronização (Cloudflare Workers + D1)
+│   ├── wrangler.toml       configuração do Worker, D1 e variáveis
+│   ├── migrations/         migrations SQL do D1 (users, auth_codes, sessions, progress, rate_limits)
+│   └── src/                endpoints REST, criptografia Web Crypto e adapter de e-mail
 ├── content/
 │   ├── _init.js            cria os registros MOD e CORE
 │   ├── catalog.js          módulos abertos e bloqueados, outras soluções, trilhas
@@ -57,7 +62,9 @@ Os três idiomas precisam ter a mesma estrutura: mesmos `id`, mesma quantidade d
 
 ## Progresso
 
-Fica no `localStorage` do navegador, chave `atlas-sap-v1`. O app instalado pelo navegador usa o mesmo armazenamento do site naquele navegador. Chaves de capítulo e quiz levam o prefixo do módulo (`mm:anatomia`). Não há servidor nem login.
+Fica no `localStorage` do navegador, chave `atlas-sap-v1`. O app instalado pelo navegador usa o mesmo armazenamento do site naquele navegador. Chaves de capítulo e quiz levam o prefixo do módulo (`mm:anatomia`). O uso continua 100% offline-first e sem login obrigatório.
+
+Quando `window.ATLAS_SYNC_API` está configurada, o módulo opcional `assets/sync.js` sincroniza o progresso com a API em `api/` (Cloudflare Workers + D1) usando e-mail e código de 6 dígitos. O token de sessão e metadados de revisão ficam em chave separada (`atlas-sap-sync`), com merge determinístico no primeiro login e em conflitos (`409 Conflict`).
 
 ## App instalável (PWA)
 
